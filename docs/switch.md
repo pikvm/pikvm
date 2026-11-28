@@ -101,7 +101,7 @@ because of the lack of available USB host ports.
 
 5. Connect the target hosts to the numbered ports on the front panel of Switch.
 
-    * HDMI for a video (don't use a cable shorter than 50 centimeters).
+    * HDMI for a video (don't use a cable shorter than 30 centimeters).
     * USB-C for USB emulation.
     * Optional [ATX](atx_board.md) for power management of the host.
 
