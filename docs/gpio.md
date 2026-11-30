@@ -628,6 +628,43 @@ kvmd
     ```
 
 
+### GUDE Expert Power Control
+??? note "Click to view"
+    The `gudepwr` plugin allows you to use GUDE Expert Power Control IP-PDUs (switchabel sockets) as gpios. There are up to 8 Ports per PDU. Input pulls the the current state from the PDU, Output switches the Socket.
+    Tested with EPC 8035-3
+
+!!! note
+    The pin property range is 0 to 7 but the naming in the GUDE webui is starting from 1.
+
+    ```yaml
+    kvmd:
+        gpio:
+            drivers:
+                gude_pdu_0:
+                    type: gudepwr
+                    url: http://IP:port
+                    user: admin
+                    passwd: admin
+            scheme:
+                pdu0_0_pwr:
+                    pin: 0
+                    driver: gude_pdu_0
+                    mode: output
+                    pulse:
+                        delay: 0
+                pdu0_0_led:
+                    pin: 0
+                    driver: gude_pdu_0
+                    mode: input
+            view:
+                header:
+                   title: "PDUs"
+                table:
+                    - ["#PDU0"]
+                    - []
+                    - ["#PDU0_Port0:", pdu0_0_led, "pdu0_0_pwr|confirm|test"]
+    ```
+
 ### Extron SW Series Switchers
 ??? note "Click to view"
     The `extron` plugin allows you to control Extron SW series switchers (ex. SW4 USB, SW4 VGA, etc.). There are up to 4 Ports per switcher. Input pulls the the current state from the switcher, Output switches the active port.
