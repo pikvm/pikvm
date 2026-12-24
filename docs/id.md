@@ -110,6 +110,17 @@ otg:
     max_power: 250
 
     devices:
+        audio:
+            name: ''
+
+        hid:
+            keyboard:
+                name: ''
+            mouse:
+                name: ''
+            mouse_alt:
+                name: ''
+
         drives:
             default:
                 inquiry_string:
@@ -152,6 +163,20 @@ The generally accepted names from the USB specifications are shown too.
 
 These IDs are also used for the [microphone](audio.md#microphone-outgoing-audio) and [camera](camera.md) on PiKVM V3 and V4.
 
+The microphone, keyboard and mice can also have their own names. Use the `name` parameters
+under `otg/devices/audio` and `otg/devices/hid`, they are empty by default. To use them, you need
+at least KVMD 4.247 installed on your device. If this is not the case, update the OS.
+
+| Parameter | USB Spec | Description |
+|-----------|----------|-------------|
+| `devices/audio/name`         | `iFunction`, `iInterface` | ASCII name of the audio device (microphone). |
+| `devices/hid/keyboard/name`  | `iInterface`              | ASCII name of the keyboard. |
+| `devices/hid/mouse/name`     | `iInterface`              | ASCII name of the mouse. |
+| `devices/hid/mouse_alt/name` | `iInterface`              | ASCII name of the second mouse. |
+
+Windows shows the keyboard and mouse names in the Device Manager, in the device properties
+(`Details` -> `Bus reported device description`). On macOS they are visible in the `ioreg` output.
+
 The strings under `otg/drives` and `otg/msd` sections deserve a special description.
 They relate to virtual media emulation and are separate parts of the SCSI inquiry string, the drive identifier used by the OS driver.
 All three parameters `vendor`, `product`, and `revision` are short ASCII strings responsible for CD/DVD or Flash representation.
@@ -171,6 +196,15 @@ otg:
     serial: 1000
 
     devices:
+        audio:
+            name: Gaming Headset
+
+        hid:
+            keyboard:
+                name: Gaming Keyboard
+            mouse:
+                name: Gaming Mouse
+
         msd:
             default:
                 inquiry_string:
