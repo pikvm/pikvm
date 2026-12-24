@@ -111,6 +111,9 @@ The settings are saved in the browser's local storage.
 
 <img src="menu_mic.png" width="350"/>
 
+To give the microphone its own name on the target host, use the `otg/devices/audio/name` parameter,
+see [USB identifiers](id.md#usb-identifiers).
+
 
 -----
 ## Troubleshooting
